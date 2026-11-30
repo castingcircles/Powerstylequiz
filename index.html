@@ -180,14 +180,10 @@
         </svg>
       </div>
       <h2>Your results are ready.</h2>
-      <p>Enter your name and email to see where you land on the Social Discipline Window — plotted on both axes, with a personalized profile and growth edge.</p>
-      <div class="gate-form">
-        <input class="gate-input" type="text" id="gate-name" placeholder="Your first name" autocomplete="given-name" />
-        <input class="gate-input" type="email" id="gate-email" placeholder="Your email address" autocomplete="email" />
-        <div class="gate-error" id="gate-error"></div>
-        <button class="btn-gate" id="btn-gate" onclick="submitGate()">See my results →</button>
-        <p class="gate-privacy">No spam, ever. Unsubscribe anytime.</p>
-      </div>
+      <p>Enter your first name and email to see where you land on the Social Discipline Window, plus your personalized profile and a free workbook for your style.</p>
+      <div id="kajabi-form-slot" style="max-width:400px;margin:0 auto;text-align:left;min-height:120px;"></div>
+      <div class="gate-error" id="gate-error"></div>
+      <button class="btn-gate" id="gate-continue" style="display:none;max-width:400px;width:100%;margin:12px auto 0;" onclick="showResults()">I've signed up, show my results →</button>
       <button class="gate-skip" onclick="skipGate()">Skip — just show me my results</button>
     </div>
   </div>
@@ -277,7 +273,7 @@
       <div class="invite-box">
         <h3>Ready to go deeper?</h3>
         <p>The Introduction to Restorative Justice Practices workshop explores the Social Discipline Window in depth — where it comes from, why it matters, and how to move your practice toward the restorative quadrant with skill and intention.</p>
-        <div class="date-pill">Next session: June 20, 2026</div>
+        <div class="date-pill">Every second Wednesday · 9:30am to 3:30pm ET · Zoom</div>
         <a class="btn-register" href="https://castingcircles.com/RJP" target="_blank" rel="noopener">Learn more and register →</a>
       </div>
 
@@ -291,13 +287,13 @@
 
 </div>
 <script>
-const MAILERLITE_API_KEY = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI0IiwianRpIjoiZTE1ZDEwYTIxNjg3MGI5NWIyNjAzZTM5ZjNkMzBiYzA2MzYwODcxNjYyMzMzMTRjYTRkNjRlNDhkM2FkZjc2MDM4NTIwNDgzNmMxNjQ0YzAiLCJpYXQiOjE3NzgxMTUzMzUuOTk0OTU0LCJuYmYiOjE3NzgxMTUzMzUuOTk0OTU2LCJleHAiOjQ5MzM3ODg5MzUuOTg4MDEsInN1YiI6IjIyNTE1NDciLCJzY29wZXMiOltdfQ.xjDLNzCUNH_T8FNihmHKwQQRNNY8xPZz1QTRMr3RWNQvBEMWYKCnFC9LxbPYWhWTtCzY-7h0c6HvK6QJwi2j0F3mdAYT-NHxclDZA3yEEZ2An4Yb19TfuEqjFUwQa2vZoHGva6hzaEe6GSOdcS0bOQqe49-4LBZ07BOObwW7tU4mkxyTl8ZdzUieMdzX-R8PJZw7_RPic-3r_0_nL98MDkCvjXb-kPjXIgOn-G9KZNv1eslBrVQXWn1UFr9okRifDstKEEetCNPVlwcBJ-Mtlk-_nf1QbfEITG5k9aa-TNJjhbGxBcPyhzC6b0pXyZHLhbZm9tIEd7zU0uyDGwz0sNM26eSRW1r9NGo6xOVWdjZSCwQtKa-W5fjkDh0QV06t7zOKuJYh6WKhj1monCehWOePgUvtZ7Oa2CdWMAAZ5ig4aug5CB1EOU7RyIkfjaeM2rwGbDMfcNO30IrVo0FcQzQu4l2HKLff_RbmcPWk4Eny3o4aLvtrNSyu0cPDIwd9yXoCaRdBxs6JnWAHxOU4nRZoVWSN3ZSO3ELXrVTnynqxL2C_8EyKj50i3wTfSKX7QqtZruAWmVAb-u7pdj73PIq26_l1K-PAZ_9NEWFLo27-_GWmGxmA2I8pyVv6v2wSbm5Su58p10OX2SGLX2_q93GTA0wkh6U2GSbY6PippcE';
-const MAILERLITE_GROUP_ID = '186201753529615504'; // Quiz Leads (catch-all)
-const QUADRANT_GROUPS = {
-  restorative: '184826252788499535',
-  permissive:  '184826270589126403',
-  punitive:    '184826295639606320', // Authoritarian
-  neglectful:  '184826282235659737'
+// EMAIL CAPTURE: Kajabi form embeds, one per result (each form applies its own tag).
+// In Kajabi, set each form to show a success message after submit (not redirect).
+const FORM_EMBEDS = {
+  restorative: 'https://www.castingcircles.com/forms/2149798365/embed.js',
+  permissive:  'https://www.castingcircles.com/forms/2149798363/embed.js',
+  punitive:    'https://www.castingcircles.com/forms/2149616621/embed.js',
+  neglectful:  'https://www.castingcircles.com/forms/2149798364/embed.js'
 };
 
 // Each option scores on two axes: support (S) and limit (L), each 1-5
@@ -501,7 +497,7 @@ function pick(i) {
 }
 
 function go(dir) {
-  if (dir === 1 && cur === Qs.length - 1) { calcResults(); showPanel('panel-gate'); return; }
+  if (dir === 1 && cur === Qs.length - 1) { calcResults(); showPanel('panel-gate'); mountGateForm(); return; }
   cur = Math.max(0, Math.min(Qs.length - 1, cur + dir));
   renderQ();
 }
@@ -570,32 +566,42 @@ const PROFILES = {
   }
 };
 
-async function submitGate() {
-  const name = document.getElementById('gate-name').value.trim();
-  const email = document.getElementById('gate-email').value.trim();
-  const errEl = document.getElementById('gate-error');
-  const btn = document.getElementById('btn-gate');
-  errEl.textContent = '';
-  if (!email || !email.includes('@')) { errEl.textContent = 'Please enter a valid email address.'; return; }
-  btn.disabled = true;
-  btn.textContent = 'Adding you to the list...';
-  try {
-    const quadrantGroupId = QUADRANT_GROUPS[resultData.quadrant];
-    const groups = [MAILERLITE_GROUP_ID, quadrantGroupId].filter(Boolean);
-    const res = await fetch('https://connect.mailerlite.com/api/subscribers', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${MAILERLITE_API_KEY}`, 'Accept': 'application/json' },
-      body: JSON.stringify({ email, fields: { name: name || '' }, groups })
-    });
-    if (!res.ok) {
-      const data = await res.json();
-      if (data?.message?.toLowerCase().includes('already')) { showResults(); }
-      else { errEl.textContent = 'Something went wrong. Please try again.'; btn.disabled = false; btn.textContent = 'See my results →'; }
-    } else { showResults(); }
-  } catch (e) {
-    errEl.textContent = 'Connection error. Please try again or skip below.';
-    btn.disabled = false; btn.textContent = 'See my results →';
-  }
+let gateObserver = null, gateDone = false;
+
+function mountGateForm() {
+  const slot = document.getElementById('kajabi-form-slot');
+  const cont = document.getElementById('gate-continue');
+  const err = document.getElementById('gate-error');
+  slot.innerHTML = '';
+  err.textContent = '';
+  cont.style.display = 'none';
+  if (gateObserver) gateObserver.disconnect();
+  gateDone = false;
+  const src = FORM_EMBEDS[resultData.quadrant];
+  if (!src) { showResults(); return; }
+  let sawForm = false;
+  const check = () => {
+    if (gateDone) return;
+    if (slot.querySelector('iframe')) cont.style.display = 'block';
+    const hasForm = !!slot.querySelector('form');
+    if (hasForm) sawForm = true;
+    const txt = slot.innerText || '';
+    const thanked = /thank you|thanks|check your (inbox|email)|success|you're in|you are in/i.test(txt) && !slot.querySelector('input[type=email]');
+    if (sawForm && (!hasForm || thanked)) {
+      gateDone = true;
+      setTimeout(showResults, 1200);
+    }
+  };
+  gateObserver = new MutationObserver(check);
+  gateObserver.observe(slot, { childList: true, subtree: true, characterData: true, attributes: true });
+  const sc = document.createElement('script');
+  sc.src = src;
+  sc.async = true;
+  sc.onerror = () => {
+    err.textContent = "The signup form didn't load. You can still see your results.";
+    cont.style.display = 'block';
+  };
+  slot.appendChild(sc);
 }
 
 function skipGate() { showResults(); }
@@ -715,7 +721,7 @@ function downloadResults() {
   </div>
 
   <div style="background:#f0ebf8;border-radius:10px;padding:1rem 1.25rem;margin-top:1.5rem;" class="no-print">
-    <p style="font-size:13px;color:#4a3d7e;line-height:1.6;">Want to go deeper? The <strong>Introduction to Restorative Justice Practices</strong> workshop explores the Social Discipline Window in full — next session June 20, 2026. <a href="https://castingcircles.com/RJP" style="color:#7B5EA7;font-weight:700;">Learn more →</a></p>
+    <p style="font-size:13px;color:#4a3d7e;line-height:1.6;">Want to go deeper? The <strong>Introduction to Restorative Justice Practices</strong> workshop explores the Social Discipline Window in full — offered every second Wednesday on Zoom. <a href="https://castingcircles.com/RJP" style="color:#7B5EA7;font-weight:700;">Learn more →</a></p>
   </div>
 
   <div style="text-align:center;margin-top:2rem;" class="no-print">
