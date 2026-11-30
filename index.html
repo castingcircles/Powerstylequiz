@@ -566,8 +566,10 @@ const PROFILES = {
   }
 };
 
-let gateObserver = null, gateDone = false;
+let gateLoads = 0;
 
+// Kajabi's embed.js uses document.write, which only works while a page is
+// still loading. So each form is loaded inside its own small frame.
 function mountGateForm() {
   const slot = document.getElementById('kajabi-form-slot');
   const cont = document.getElementById('gate-continue');
@@ -575,33 +577,38 @@ function mountGateForm() {
   slot.innerHTML = '';
   err.textContent = '';
   cont.style.display = 'none';
-  if (gateObserver) gateObserver.disconnect();
-  gateDone = false;
   const src = FORM_EMBEDS[resultData.quadrant];
   if (!src) { showResults(); return; }
-  let sawForm = false;
-  const check = () => {
-    if (gateDone) return;
-    if (slot.querySelector('iframe')) cont.style.display = 'block';
-    const hasForm = !!slot.querySelector('form');
-    if (hasForm) sawForm = true;
-    const txt = slot.innerText || '';
-    const thanked = /thank you|thanks|check your (inbox|email)|success|you're in|you are in/i.test(txt) && !slot.querySelector('input[type=email]');
-    if (sawForm && (!hasForm || thanked)) {
-      gateDone = true;
+  gateLoads = 0;
+  const frame = document.createElement('iframe');
+  frame.title = 'Sign up to see your results';
+  frame.style.cssText = 'width:100%;height:340px;border:0;display:block;';
+  frame.setAttribute('scrolling', 'no');
+  frame.srcdoc = '<!doctype html><html><head><meta charset="utf-8"><base target="_self">' +
+    '<style>html,body{margin:0;padding:0;background:transparent;}</style></head><body>' +
+    '<script src="' + src + '"><\/script></body></html>';
+  frame.addEventListener('load', () => {
+    gateLoads++;
+    if (gateLoads === 1) {
+      // First load is the form itself: fit the frame to its height.
+      try {
+        const h = frame.contentDocument.documentElement.scrollHeight;
+        if (h > 50) frame.style.height = (h + 8) + 'px';
+      } catch (e) {}
+      setTimeout(() => {
+        try {
+          if (!frame.contentDocument.querySelector('form')) {
+            err.textContent = "The signup form didn't load. You can still see your results.";
+            cont.style.display = 'block';
+          }
+        } catch (e) {}
+      }, 2500);
+    } else {
+      // A later load means the form was submitted.
       setTimeout(showResults, 1200);
     }
-  };
-  gateObserver = new MutationObserver(check);
-  gateObserver.observe(slot, { childList: true, subtree: true, characterData: true, attributes: true });
-  const sc = document.createElement('script');
-  sc.src = src;
-  sc.async = true;
-  sc.onerror = () => {
-    err.textContent = "The signup form didn't load. You can still see your results.";
-    cont.style.display = 'block';
-  };
-  slot.appendChild(sc);
+  });
+  slot.appendChild(frame);
 }
 
 function skipGate() { showResults(); }
