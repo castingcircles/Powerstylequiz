@@ -182,6 +182,7 @@
       <h2>Your results are ready.</h2>
       <p>Enter your first name and email to see where you land on the Social Discipline Window, plus your personalized profile and a free workbook for your style.</p>
       <div id="kajabi-form-slot" style="max-width:400px;margin:0 auto;text-align:left;min-height:120px;"></div>
+      <p class="gate-privacy" style="margin-top:10px;">By continuing, you agree to receive emails from Casting Circles LLC, including your free workbook. Unsubscribe anytime.</p>
       <div class="gate-error" id="gate-error"></div>
       <button class="btn-gate" id="gate-continue" style="display:none;max-width:400px;width:100%;margin:12px auto 0;" onclick="showResults()">I've signed up, show my results →</button>
       <button class="gate-skip" onclick="skipGate()">Skip — just show me my results</button>
@@ -221,15 +222,15 @@
             <div class="sdw-quadrant q-neglectful" id="q-neglectful">
               <div>
                 <div class="q-label">Neglectful</div>
-                <div class="q-sub">NOT with the person</div>
+                <div class="q-sub">WITHOUT the person</div>
                 <div class="q-axes">Low support · Low limit</div>
               </div>
               <div class="dot-wrap" id="dot-neglectful"></div>
             </div>
             <div class="sdw-quadrant q-punitive" id="q-punitive">
               <div>
-                <div class="q-label">Punitive</div>
-                <div class="q-sub">TO the person</div>
+                <div class="q-label">Authoritarian</div>
+                <div class="q-sub">OVER the person</div>
                 <div class="q-axes">Low support · High limit</div>
               </div>
               <div class="dot-wrap" id="dot-punitive"></div>
@@ -535,7 +536,7 @@ const PROFILES = {
     bg: "#f0ebf8",
     desc: "You tend to bring both high support and high accountability to your relationships. You hold people with warmth and care — and you also hold them to real expectations. You believe that connection and honesty aren't opposites, and your relationships reflect that.",
     edge: "Your growing edge is likely in the hard moments — when repair is needed, when someone pushes back on your honesty, or when the restorative path takes longer than you have patience for. The practice is staying WITH even then.",
-    practice: "In restorative practice, this is the quadrant we're working toward. The Social Discipline Window calls this doing things WITH people — not TO them, not FOR them, not abandoning them. You already live here much of the time. The work now is naming it, teaching it, and extending it to more of your relationships."
+    practice: "In restorative practice, this is the quadrant we're working toward. The Social Discipline Window calls this doing things WITH people — not OVER them, not FOR them, not WITHOUT them. You already live here much of the time. The work now is naming it, teaching it, and extending it to more of your relationships."
   },
   permissive: {
     label: "Your dominant style",
@@ -548,23 +549,37 @@ const PROFILES = {
   },
   punitive: {
     label: "Your dominant style",
-    title: "Punitive — TO",
+    title: "Authoritarian — OVER",
     color: "#bf360c",
     bg: "#fff3e0",
     desc: "You tend to be clear about your expectations and firm about enforcing them. You value accountability, consistency, and follow-through. But your approach to limits may outpace your investment in the relationship — people may experience you as hard, controlling, or difficult to approach when things go wrong.",
     edge: "Your growing edge is in the support — the warmth, the curiosity, the genuine interest in the other person's experience. Accountability without care can feel like punishment, even when it isn't intended that way. The practice is learning to be WITH someone while also holding them accountable.",
-    practice: "In the Social Discipline Window, punitive practice does things TO people. The accountability is real but the relationship cost is high. The move toward restorative practice isn't softening your limits — it's bringing your support up to match them."
+    practice: "In the Social Discipline Window, authoritarian practice uses power OVER people. The accountability is real but the relationship cost is high. The move toward restorative practice isn't softening your limits — it's bringing your support up to match them."
   },
   neglectful: {
     label: "Your dominant style",
-    title: "Neglectful — NOT",
+    title: "Neglectful — WITHOUT",
     color: "#424242",
     bg: "#f5f5f5",
     desc: "You tend to step back — from conflict, from difficult conversations, from situations that require you to take a position. This might feel like respect for others' autonomy, or like not wanting to impose. But it can leave people without the support or the structure they need from you.",
     edge: "Your growing edge is in showing up — both with warmth and with honest expectations. Stepping back from relationships doesn't protect them. The practice is learning to be present, to name things, and to trust that honest engagement is an act of care — not control.",
-    practice: "In the Social Discipline Window, this quadrant is characterized by low support and low accountability — being NOT with the person. This is often rooted in past experiences of conflict or harm, or in a genuine desire to give people space. The move toward restorative practice begins with presence."
+    practice: "In the Social Discipline Window, this quadrant is characterized by low support and low accountability — leaving people to cope WITHOUT you. This is often rooted in past experiences of conflict or harm, or in a genuine desire to give people space. The move toward restorative practice begins with presence."
   }
 };
+
+const FORM_CSS = `
+  @import url('https://fonts.googleapis.com/css2?family=Livvic:wght@400;600;700&display=swap');
+  html, body { background: transparent !important; }
+  #kajabi-form, #kajabi-form.kajabi-form--inline { background: transparent !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; max-width: 100% !important; font-family: 'Livvic', sans-serif !important; }
+  #kajabi-form .kajabi-form__content { padding: 0 !important; margin: 0 !important; }
+  #kajabi-form .kajabi-form__title, #kajabi-form .kajabi-form__subtitle { display: none !important; }
+  #kajabi-form fieldset { border: 0 !important; padding: 0 !important; margin: 0 !important; display: flex !important; flex-direction: column !important; gap: 12px !important; }
+  #kajabi-form .kajabi-form__form-item { margin: 0 !important; width: 100% !important; }
+  #kajabi-form input[type=text], #kajabi-form input[type=email] { width: 100% !important; box-sizing: border-box !important; padding: 12px 14px !important; border: 1.5px solid #e8e4f0 !important; border-radius: 10px !important; font-size: 15px !important; font-family: 'Livvic', sans-serif !important; color: #1a1a2e !important; background: #fff !important; outline: none !important; }
+  #kajabi-form input:focus { border-color: #7B5EA7 !important; }
+  #kajabi-form .kajabi-form__btn { width: 100% !important; padding: 13px !important; border: 0 !important; border-radius: 10px !important; background-color: #7B5EA7 !important; color: #fff !important; font-size: 15px !important; font-weight: 700 !important; font-family: 'Livvic', sans-serif !important; cursor: pointer !important; }
+  #kajabi-form .kajabi-form__btn:not(.kajabi-form__btn--disabled):hover { background-color: #634d8a !important; }
+`;
 
 let gateLoads = 0;
 
@@ -590,9 +605,19 @@ function mountGateForm() {
   frame.addEventListener('load', () => {
     gateLoads++;
     if (gateLoads === 1) {
-      // First load is the form itself: fit the frame to its height.
+      // First load is the form itself: restyle it to match the quiz, then fit the frame.
       try {
-        const h = frame.contentDocument.documentElement.scrollHeight;
+        const d = frame.contentDocument;
+        const st = d.createElement('style');
+        st.textContent = FORM_CSS;
+        d.head.appendChild(st);
+        const btn = d.querySelector('.kajabi-form__btn');
+        if (btn) btn.textContent = 'See my results \u2192';
+        const ph = d.querySelector('input[type=text]');
+        if (ph) ph.placeholder = 'Your first name';
+        const em = d.querySelector('input[type=email]');
+        if (em) em.placeholder = 'Your email address';
+        const h = d.documentElement.scrollHeight;
         if (h > 50) frame.style.height = (h + 8) + 'px';
       } catch (e) {}
       setTimeout(() => {
@@ -655,8 +680,8 @@ function downloadResults() {
   const qData = [
     { id: 'restorative', label: 'Restorative — WITH', sub: 'High support · High limit', color: '#3a2d6e', bg: '#f0ebf8', isActive: quadrant === 'restorative' },
     { id: 'permissive',  label: 'Permissive — FOR',  sub: 'High support · Low limit',  color: '#1b5e20', bg: '#e8f5e9', isActive: quadrant === 'permissive' },
-    { id: 'punitive',    label: 'Punitive — TO',     sub: 'Low support · High limit',  color: '#bf360c', bg: '#fff3e0', isActive: quadrant === 'punitive' },
-    { id: 'neglectful',  label: 'Neglectful — NOT',  sub: 'Low support · Low limit',   color: '#424242', bg: '#f5f5f5', isActive: quadrant === 'neglectful' },
+    { id: 'punitive',    label: 'Authoritarian — OVER',     sub: 'Low support · High limit',  color: '#bf360c', bg: '#fff3e0', isActive: quadrant === 'punitive' },
+    { id: 'neglectful',  label: 'Neglectful — WITHOUT',  sub: 'Low support · Low limit',   color: '#424242', bg: '#f5f5f5', isActive: quadrant === 'neglectful' },
   ];
 
   const gridCells = [
