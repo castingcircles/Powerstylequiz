@@ -509,9 +509,26 @@ function pick(i) {
 }
 
 function go(dir) {
-  if (dir === 1 && cur === Qs.length - 1) { calcResults(); showPanel('panel-gate'); mountGateForm(); return; }
+  if (dir === 1 && cur === Qs.length - 1) { calcResults(); goToGuidePage(); return; }
   cur = Math.max(0, Math.min(Qs.length - 1, cur + dir));
   renderQ();
+}
+
+// After the last question, send people to their Kajabi result page.
+// The in-quiz email gate and results panel below are no longer used:
+// a Kajabi form can only be submitted from castingcircles.com.
+const GUIDE = {
+  restorative: 'https://www.castingcircles.com/guide-restorative',
+  permissive:  'https://www.castingcircles.com/guide-permissive',
+  punitive:    'https://www.castingcircles.com/guide-authoritarian',
+  neglectful:  'https://www.castingcircles.com/guide-neglectful'
+};
+
+function goToGuidePage() {
+  const url = GUIDE[resultData.quadrant];
+  // The quiz is embedded in an iframe on /power-style-quiz, so open the page in the full window.
+  try { window.top.location.href = url; }
+  catch (e) { window.location.href = url; }
 }
 
 function calcResults() {
