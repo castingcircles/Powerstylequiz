@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>What's Your Power Style? — Casting Circles LLC</title>
+<title>What's Your Power Style? | Casting Circles LLC</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Livvic:wght@400;500;600;700&display=swap');
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -185,7 +185,7 @@
       <p class="gate-privacy" style="margin-top:10px;">By continuing, you agree to receive emails from Casting Circles LLC, including your free workbook. Unsubscribe anytime.</p>
       <div class="gate-error" id="gate-error"></div>
       <button class="btn-gate" id="gate-continue" style="display:none;max-width:400px;width:100%;margin:12px auto 0;" onclick="showResults()">I've signed up, show my results →</button>
-      <button class="gate-skip" onclick="skipGate()">Skip — just show me my results</button>
+      <button class="gate-skip" onclick="skipGate()">Skip, just show me my results</button>
     </div>
   </div>
 
@@ -193,7 +193,7 @@
   <div class="panel" id="panel-results">
     <div class="res-card fade-in">
       <h2>Your power style</h2>
-      <p class="res-sub">Here's where you land on the Social Discipline Window — plotted across both axes.</p>
+      <p class="res-sub">Here's where you land on the Social Discipline Window, plotted across both axes.</p>
 
       <!-- SDW GRID -->
       <div class="sdw-wrap">
@@ -273,9 +273,9 @@
 
       <div class="invite-box">
         <h3>Ready to go deeper?</h3>
-        <p>The Introduction to Restorative Justice Practices workshop explores the Social Discipline Window in depth — where it comes from, why it matters, and how to move your practice toward the restorative quadrant with skill and intention.</p>
-        <div class="date-pill">Every second Wednesday · 9:30am to 3:30pm ET · Zoom</div>
-        <a class="btn-register" href="https://castingcircles.com/RJP" target="_blank" rel="noopener">Learn more and register →</a>
+        <p>Introduction to Restorative Justice Practices is a twelve week cohort, intentionally small. Self paced lessons, seven live circles on Zoom, and a repeatable structure for holding power with people instead of over them.</p>
+        <div class="date-pill">12 weeks · 7 live circles · Begins February 9, 2027</div>
+        <a class="btn-register" href="https://www.castingcircles.com/rjp-course" target="_blank" rel="noopener">See the cohort →</a>
       </div>
 
       <button class="btn-download" onclick="downloadResults()">
@@ -307,8 +307,8 @@ const Qs = [
     text: "When you're in conflict, your deepest motivator is...",
     opts: [
       { t: "Finding a way forward that respects both my needs and the other person's needs", s: 5, l: 4 }, // restorative
-      { t: "Being clear about my expectations and having them followed — I want things to go my way", s: 2, l: 5 }, // punitive
-      { t: "Ending the conflict peacefully and quickly — I want the other person to think well of me", s: 4, l: 1 }, // permissive
+      { t: "Being clear about my expectations and having them followed. I want things to go my way", s: 2, l: 5 }, // punitive
+      { t: "Ending the conflict peacefully and quickly. I want the other person to think well of me", s: 4, l: 1 }, // permissive
       { t: "Staying out of conflict entirely", s: 1, l: 1 }  // neglectful
     ]
   },
@@ -316,10 +316,10 @@ const Qs = [
     section: "At home",
     text: "Your housemate keeps leaving shared spaces messy. You've asked before. Next time you...",
     opts: [
-      { t: "Apologize for bringing it up again, maybe clean it up yourself and leave a cheerful note — you wouldn't want them to think you're mad", s: 4, l: 1 }, // permissive
-      { t: "Bring it up honestly — what you notice, how it's affecting you — and give them space to respond and problem-solve together", s: 5, l: 4 }, // restorative
+      { t: "Apologize for bringing it up again, maybe clean it up yourself and leave a cheerful note. You wouldn't want them to think you're mad", s: 4, l: 1 }, // permissive
+      { t: "Bring it up honestly (what you notice, how it's affecting you) and give them space to respond and problem-solve together", s: 5, l: 4 }, // restorative
       { t: "Get frustrated, raise your voice, or enforce a consequence like blocking their Netflix access", s: 2, l: 5 }, // punitive
-      { t: "Do nothing — live with it. It's annoying but you figure it's not your place to say something", s: 1, l: 1 }  // neglectful
+      { t: "Do nothing and live with it. It's annoying but you figure it's not your place to say something", s: 1, l: 1 }  // neglectful
     ]
   },
   {
@@ -338,17 +338,17 @@ const Qs = [
     opts: [
       { t: "Apologizes even though you don't think you should, just to end the fight", s: 4, l: 1 }, // permissive
       { t: "Calls a time-out, suggests coming back when you can both really listen, and stays open to their perspective", s: 5, l: 4 }, // restorative
-      { t: "Digs your heels in — you're right, they're wrong, and you won't drop it until they admit it", s: 2, l: 5 }, // punitive
+      { t: "Digs your heels in. You're right, they're wrong, and you won't drop it until they admit it", s: 2, l: 5 }, // punitive
       { t: "Checks out mentally or physically, waits for it to blow over, and never revisits it", s: 1, l: 1 }  // neglectful
     ]
   },
   {
     section: "In the classroom",
-    text: "A student starts checking out — late, lower quality work, disengaged. You...",
+    text: "A student starts checking out: late, lower quality work, disengaged. You...",
     opts: [
       { t: "Tell them everyone goes through rough patches and offer an extension, no questions asked", s: 4, l: 1 }, // permissive
       { t: "Catch them privately, listen to their perspective, and co-create a realistic plan that honors both their struggles and your expectations", s: 5, l: 4 }, // restorative
-      { t: "Go to their desk, tell them their grade is slipping, state what needs to happen and by when — no exceptions", s: 2, l: 5 }, // punitive
+      { t: "Go to their desk, tell them their grade is slipping, state what needs to happen and by when, no exceptions", s: 2, l: 5 }, // punitive
       { t: "Assume something is going on at home and wait for it to pass", s: 1, l: 1 }  // neglectful
     ]
   },
@@ -357,9 +357,9 @@ const Qs = [
     text: "Your 4-year-old melts down as you're trying to get out the door. You...",
     opts: [
       { t: "Get sing-songy and offer the iPad as a bribe to get them moving", s: 4, l: 1 }, // permissive
-      { t: "Get on their level, validate their feelings, make a clear request with a boundary, follow through — and revisit it calmly later", s: 5, l: 4 }, // restorative
+      { t: "Get on their level, validate their feelings, make a clear request with a boundary, follow through, and revisit it calmly later", s: 5, l: 4 }, // restorative
       { t: "Tell them the behavior is inappropriate, say something problem-focused like 'you're acting like a baby,' and give a punishment", s: 1, l: 5 }, // punitive
-      { t: "Try not to acknowledge it at all — you don't want to reinforce it", s: 1, l: 1 }  // neglectful
+      { t: "Try not to acknowledge it at all. You don't want to reinforce it", s: 1, l: 1 }  // neglectful
     ]
   },
   {
@@ -376,29 +376,29 @@ const Qs = [
     section: "Your roots",
     text: "Growing up, discipline from your caregivers was mostly...",
     opts: [
-      { t: "Inconsistent — rules existed but weren't enforced. Easy to get away with things. Consequences rarely stuck.", s: 3, l: 1 }, // permissive
-      { t: "Clear and connected — more about learning and repair than punishment. My feelings were considered. Apologies happened.", s: 5, l: 4 }, // restorative
-      { t: "'My way or the highway' — tough love, strict rules, enforced rigidly. Children were seen not heard.", s: 1, l: 5 }, // punitive
-      { t: "Absent — I figured things out on my own. Not much discipline or support.", s: 1, l: 1 }  // neglectful
+      { t: "Inconsistent. Rules existed but weren't enforced. Easy to get away with things. Consequences rarely stuck.", s: 3, l: 1 }, // permissive
+      { t: "Clear and connected. More about learning and repair than punishment. My feelings were considered. Apologies happened.", s: 5, l: 4 }, // restorative
+      { t: "'My way or the highway.' Tough love, strict rules, enforced rigidly. Children were seen not heard.", s: 1, l: 5 }, // punitive
+      { t: "Absent. I figured things out on my own. Not much discipline or support.", s: 1, l: 1 }  // neglectful
     ]
   },
   {
     section: "Giving feedback",
     text: "You need to give difficult feedback to someone you supervise or support. You tend to...",
     opts: [
-      { t: "Soften it so much that the real message gets lost — you don't want to hurt their feelings or damage the relationship", s: 4, l: 1 }, // permissive
-      { t: "Be honest and specific about what you observed, how it landed, and what you'd like to see — then invite their perspective", s: 5, l: 4 }, // restorative
-      { t: "Be very direct, even blunt — people need to hear the truth and sugarcoating wastes everyone's time", s: 2, l: 5 }, // punitive
-      { t: "Avoid giving it unless absolutely necessary — it usually causes more problems than it solves", s: 1, l: 1 }  // neglectful
+      { t: "Soften it so much that the real message gets lost, because you don't want to hurt their feelings or damage the relationship", s: 4, l: 1 }, // permissive
+      { t: "Be honest and specific about what you observed, how it landed, and what you'd like to see, then invite their perspective", s: 5, l: 4 }, // restorative
+      { t: "Be very direct, even blunt. People need to hear the truth and sugarcoating wastes everyone's time", s: 2, l: 5 }, // punitive
+      { t: "Avoid giving it unless absolutely necessary. It usually causes more problems than it solves", s: 1, l: 1 }  // neglectful
     ]
   },
   {
     section: "When rules are broken",
     text: "Someone in your care or community breaks a clear agreement. Your first instinct is to...",
     opts: [
-      { t: "Let it go this time — everyone makes mistakes and you don't want to make a big deal of it", s: 4, l: 1 }, // permissive
+      { t: "Let it go this time. Everyone makes mistakes and you don't want to make a big deal of it", s: 4, l: 1 }, // permissive
       { t: "Name what happened, explore the impact, and work together toward repair and a clear path forward", s: 5, l: 4 }, // restorative
-      { t: "Enforce a consequence immediately — clear boundaries only mean something if they're backed up", s: 2, l: 5 }, // punitive
+      { t: "Enforce a consequence immediately. Clear boundaries only mean something if they're backed up", s: 2, l: 5 }, // punitive
       { t: "Say nothing and quietly lower your expectations of them", s: 1, l: 1 }  // neglectful
     ]
   },
@@ -406,10 +406,10 @@ const Qs = [
     section: "Under pressure",
     text: "You're overwhelmed and someone close to you needs more from you than you have to give. You...",
     opts: [
-      { t: "Give anyway — you push through and overextend because you don't want to let them down", s: 5, l: 1 }, // permissive
+      { t: "Give anyway. You push through and overextend because you don't want to let them down", s: 5, l: 1 }, // permissive
       { t: "Name where you're at honestly, offer what you genuinely can, and hold a boundary around what you can't", s: 5, l: 4 }, // restorative
-      { t: "Get irritable and short with them — you don't have the bandwidth and they should read the room", s: 1, l: 4 }, // punitive
-      { t: "Withdraw and go quiet — you just don't have it in you and it's easier to disappear", s: 1, l: 1 }  // neglectful
+      { t: "Get irritable and short with them. You don't have the bandwidth and they should read the room", s: 1, l: 4 }, // punitive
+      { t: "Withdraw and go quiet. You just don't have it in you and it's easier to disappear", s: 1, l: 1 }  // neglectful
     ]
   },
   {
@@ -417,27 +417,27 @@ const Qs = [
     text: "Someone comes to you upset about something you're also involved in. You...",
     opts: [
       { t: "Immediately validate everything they say and take their side, even if you have a different perspective", s: 5, l: 1 }, // permissive
-      { t: "Listen fully first, acknowledge their experience, and then — when the time is right — share your honest perspective too", s: 5, l: 4 }, // restorative
+      { t: "Listen fully first, acknowledge their experience, and then, when the time is right, share your honest perspective too", s: 5, l: 4 }, // restorative
       { t: "Defend your position and correct their version of events", s: 1, l: 5 }, // punitive
       { t: "Listen without saying much, and move on without really engaging", s: 1, l: 1 }  // neglectful
     ]
   },
   {
     section: "Consistency",
-    text: "When it comes to following through on what you say — promises, boundaries, consequences — you...",
+    text: "When it comes to following through on what you say (promises, boundaries, consequences), you...",
     opts: [
-      { t: "Often go soft on follow-through when the moment comes — you don't want to cause distress", s: 4, l: 1 }, // permissive
-      { t: "Work hard to do what you said you would — and repair openly when you don't", s: 4, l: 4 }, // restorative
-      { t: "Follow through rigidly — bending the rules sends the wrong message", s: 1, l: 5 }, // punitive
-      { t: "Rarely make explicit commitments — that way you can't be held to them", s: 1, l: 1 }  // neglectful
+      { t: "Often go soft on follow-through when the moment comes. You don't want to cause distress", s: 4, l: 1 }, // permissive
+      { t: "Work hard to do what you said you would, and repair openly when you don't", s: 4, l: 4 }, // restorative
+      { t: "Follow through rigidly. Bending the rules sends the wrong message", s: 1, l: 5 }, // punitive
+      { t: "Rarely make explicit commitments. That way you can't be held to them", s: 1, l: 1 }  // neglectful
     ]
   },
   {
     section: "Your self-perception",
     text: "How would the people closest to you describe how you handle difficult situations?",
     opts: [
-      { t: "Accommodating — sometimes too much. They might wish I'd hold my ground more.", s: 4, l: 1 }, // permissive
-      { t: "Present and honest — they can count on me to name hard things while still caring about the relationship", s: 5, l: 4 }, // restorative
+      { t: "Accommodating, sometimes too much. They might wish I'd hold my ground more.", s: 4, l: 1 }, // permissive
+      { t: "Present and honest. They can count on me to name hard things while still caring about the relationship", s: 5, l: 4 }, // restorative
       { t: "Direct, maybe intense. I don't back down and I can be hard to be around when I'm sure I'm right.", s: 2, l: 5 }, // punitive
       { t: "Distant in hard moments. I tend to pull back when things get complicated.", s: 1, l: 1 }  // neglectful
     ]
@@ -449,10 +449,21 @@ const Qs = [
       { t: "Warmth, acceptance, and the feeling that I'll never judge or reject them", s: 5, l: 1 }, // permissive
       { t: "Honesty, care, and the security that comes from knowing where I stand", s: 5, l: 4 }, // restorative
       { t: "Clarity about expectations and the knowledge that I mean what I say", s: 2, l: 5 }, // punitive
-      { t: "Space and freedom — I try not to interfere or impose", s: 1, l: 1 }  // neglectful
+      { t: "Space and freedom. I try not to interfere or impose", s: 1, l: 1 }  // neglectful
     ]
   }
 ];
+
+// Shuffle each question's answers once per visit, so no letter position maps to a style.
+// Scores travel with each answer, so results are unaffected.
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+Qs.forEach(q => shuffle(q.opts));
 
 let answers = new Array(Qs.length).fill(null);
 let cur = 0;
@@ -531,39 +542,39 @@ function calcResults() {
 const PROFILES = {
   restorative: {
     label: "Your dominant style",
-    title: "Restorative — WITH",
+    title: "Restorative (WITH)",
     color: "#3a2d6e",
     bg: "#f0ebf8",
-    desc: "You tend to bring both high support and high accountability to your relationships. You hold people with warmth and care — and you also hold them to real expectations. You believe that connection and honesty aren't opposites, and your relationships reflect that.",
-    edge: "Your growing edge is likely in the hard moments — when repair is needed, when someone pushes back on your honesty, or when the restorative path takes longer than you have patience for. The practice is staying WITH even then.",
-    practice: "In restorative practice, this is the quadrant we're working toward. The Social Discipline Window calls this doing things WITH people — not OVER them, not FOR them, not WITHOUT them. You already live here much of the time. The work now is naming it, teaching it, and extending it to more of your relationships."
+    desc: "You tend to bring both high support and high accountability to your relationships. You hold people with warmth and care, and you also hold them to real expectations. You believe that connection and honesty aren't opposites, and your relationships reflect that.",
+    edge: "Your growing edge is likely in the hard moments: when repair is needed, when someone pushes back on your honesty, or when the restorative path takes longer than you have patience for. The practice is staying WITH even then.",
+    practice: "In restorative practice, this is the quadrant we're working toward. The Social Discipline Window calls this doing things WITH people. Not OVER them, not FOR them, not WITHOUT them. You already live here much of the time. The work now is naming it, teaching it, and extending it to more of your relationships."
   },
   permissive: {
     label: "Your dominant style",
-    title: "Permissive — FOR",
+    title: "Permissive (FOR)",
     color: "#1b5e20",
     bg: "#e8f5e9",
-    desc: "You tend to lead with warmth, acceptance, and a strong desire to protect relationships. You're high in support — you show up, you care, you give. But you may soften your limits or drop your boundaries to preserve harmony or avoid causing distress.",
-    edge: "Your growing edge is in holding the limit — not the punitive kind, but the honest, caring kind. The kind that says: 'I care about you AND I need to be honest with you.' Love without honesty can become enabling. The practice is learning to hold both.",
-    practice: "In the Social Discipline Window, permissive practice does things FOR people rather than WITH them. It often looks like kindness but can remove people's agency and their chance to grow through accountability. The move toward restorative practice is adding the limit back — not as punishment, but as respect."
+    desc: "You tend to lead with warmth, acceptance, and a strong desire to protect relationships. You're high in support. You show up, you care, you give. But you may soften your limits or drop your boundaries to preserve harmony or avoid causing distress.",
+    edge: "Your growing edge is in holding the limit. Not the punitive kind, but the honest, caring kind. The kind that says: 'I care about you AND I need to be honest with you.' Love without honesty can become enabling. The practice is learning to hold both.",
+    practice: "In the Social Discipline Window, permissive practice does things FOR people rather than WITH them. It often looks like kindness but can remove people's agency and their chance to grow through accountability. The move toward restorative practice is adding the limit back, not as punishment, but as respect."
   },
   punitive: {
     label: "Your dominant style",
-    title: "Authoritarian — OVER",
+    title: "Authoritarian (OVER)",
     color: "#bf360c",
     bg: "#fff3e0",
-    desc: "You tend to be clear about your expectations and firm about enforcing them. You value accountability, consistency, and follow-through. But your approach to limits may outpace your investment in the relationship — people may experience you as hard, controlling, or difficult to approach when things go wrong.",
-    edge: "Your growing edge is in the support — the warmth, the curiosity, the genuine interest in the other person's experience. Accountability without care can feel like punishment, even when it isn't intended that way. The practice is learning to be WITH someone while also holding them accountable.",
-    practice: "In the Social Discipline Window, authoritarian practice uses power OVER people. The accountability is real but the relationship cost is high. The move toward restorative practice isn't softening your limits — it's bringing your support up to match them."
+    desc: "You tend to be clear about your expectations and firm about enforcing them. You value accountability, consistency, and follow-through. But your approach to limits may outpace your investment in the relationship. People may experience you as hard, controlling, or difficult to approach when things go wrong.",
+    edge: "Your growing edge is in the support: the warmth, the curiosity, the genuine interest in the other person's experience. Accountability without care can feel like punishment, even when it isn't intended that way. The practice is learning to be WITH someone while also holding them accountable.",
+    practice: "In the Social Discipline Window, authoritarian practice uses power OVER people. The accountability is real but the relationship cost is high. The move toward restorative practice isn't softening your limits. It's bringing your support up to match them."
   },
   neglectful: {
     label: "Your dominant style",
-    title: "Neglectful — WITHOUT",
+    title: "Neglectful (WITHOUT)",
     color: "#424242",
     bg: "#f5f5f5",
-    desc: "You tend to step back — from conflict, from difficult conversations, from situations that require you to take a position. This might feel like respect for others' autonomy, or like not wanting to impose. But it can leave people without the support or the structure they need from you.",
-    edge: "Your growing edge is in showing up — both with warmth and with honest expectations. Stepping back from relationships doesn't protect them. The practice is learning to be present, to name things, and to trust that honest engagement is an act of care — not control.",
-    practice: "In the Social Discipline Window, this quadrant is characterized by low support and low accountability — leaving people to cope WITHOUT you. This is often rooted in past experiences of conflict or harm, or in a genuine desire to give people space. The move toward restorative practice begins with presence."
+    desc: "You tend to step back from conflict, from difficult conversations, from situations that require you to take a position. This might feel like respect for others' autonomy, or like not wanting to impose. But it can leave people without the support or the structure they need from you.",
+    edge: "Your growing edge is in showing up, both with warmth and with honest expectations. Stepping back from relationships doesn't protect them. The practice is learning to be present, to name things, and to trust that honest engagement is an act of care, not control.",
+    practice: "In the Social Discipline Window, this quadrant is characterized by low support and low accountability, leaving people to cope WITHOUT you. This is often rooted in past experiences of conflict or harm, or in a genuine desire to give people space. The move toward restorative practice begins with presence."
   }
 };
 
@@ -678,10 +689,10 @@ function downloadResults() {
   const date = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
   const qData = [
-    { id: 'restorative', label: 'Restorative — WITH', sub: 'High support · High limit', color: '#3a2d6e', bg: '#f0ebf8', isActive: quadrant === 'restorative' },
-    { id: 'permissive',  label: 'Permissive — FOR',  sub: 'High support · Low limit',  color: '#1b5e20', bg: '#e8f5e9', isActive: quadrant === 'permissive' },
-    { id: 'punitive',    label: 'Authoritarian — OVER',     sub: 'Low support · High limit',  color: '#bf360c', bg: '#fff3e0', isActive: quadrant === 'punitive' },
-    { id: 'neglectful',  label: 'Neglectful — WITHOUT',  sub: 'Low support · Low limit',   color: '#424242', bg: '#f5f5f5', isActive: quadrant === 'neglectful' },
+    { id: 'restorative', label: 'Restorative (WITH)', sub: 'High support · High limit', color: '#3a2d6e', bg: '#f0ebf8', isActive: quadrant === 'restorative' },
+    { id: 'permissive',  label: 'Permissive (FOR)',  sub: 'High support · Low limit',  color: '#1b5e20', bg: '#e8f5e9', isActive: quadrant === 'permissive' },
+    { id: 'punitive',    label: 'Authoritarian (OVER)',     sub: 'Low support · High limit',  color: '#bf360c', bg: '#fff3e0', isActive: quadrant === 'punitive' },
+    { id: 'neglectful',  label: 'Neglectful (WITHOUT)',  sub: 'Low support · Low limit',   color: '#424242', bg: '#f5f5f5', isActive: quadrant === 'neglectful' },
   ];
 
   const gridCells = [
@@ -697,7 +708,7 @@ function downloadResults() {
 
   const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
-<title>What's Your Power Style? — My Results</title>
+<title>What's Your Power Style? | My Results</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: white; color: #1a1a2e; padding: 2.5rem 2rem; max-width: 620px; margin: 0 auto; }
@@ -708,7 +719,7 @@ function downloadResults() {
     <div>
       <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#7B5EA7;margin-bottom:6px;">Casting Circles LLC</div>
       <div style="font-size:22px;font-weight:700;color:#1a1a2e;line-height:1.2;">What's Your Power Style?</div>
-      <div style="font-size:13px;color:#8a8a9a;margin-top:4px;">Social Discipline Window — Personal Results</div>
+      <div style="font-size:13px;color:#8a8a9a;margin-top:4px;">Social Discipline Window · Personal Results</div>
     </div>
     <div style="text-align:right;">
       <div style="font-size:11px;color:#aaa;">${date}</div>
@@ -753,7 +764,7 @@ function downloadResults() {
   </div>
 
   <div style="background:#f0ebf8;border-radius:10px;padding:1rem 1.25rem;margin-top:1.5rem;" class="no-print">
-    <p style="font-size:13px;color:#4a3d7e;line-height:1.6;">Want to go deeper? The <strong>Introduction to Restorative Justice Practices</strong> workshop explores the Social Discipline Window in full — offered every second Wednesday on Zoom. <a href="https://castingcircles.com/RJP" style="color:#7B5EA7;font-weight:700;">Learn more →</a></p>
+    <p style="font-size:13px;color:#4a3d7e;line-height:1.6;">Want to go deeper? <strong>Introduction to Restorative Justice Practices</strong> is a twelve week cohort on Zoom, intentionally small, beginning February 9, 2027. <a href="https://www.castingcircles.com/rjp-course" style="color:#7B5EA7;font-weight:700;">See the cohort →</a></p>
   </div>
 
   <div style="text-align:center;margin-top:2rem;" class="no-print">
